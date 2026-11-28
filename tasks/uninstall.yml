@@ -63,6 +63,7 @@
               {{ redis_container_network }}
           register: redis_network_deletion_result
           changed_when: redis_container_network in redis_network_deletion_result.stdout
+          failed_when: redis_network_deletion_result.rc != 0 and 'not found' not in redis_network_deletion_result.stderr
 
 - name: Check existence of Redis local data path
   ansible.builtin.stat:
