@@ -18,6 +18,8 @@ redis_data_path: "{{ redis_base_path }}/data"
 # renovate: datasource=docker depName=redis versioning=semver
 redis_version: 8.12.2
 
+redis_architecture: amd64
+
 redis_uid: ""
 redis_gid: ""
 

@@ -20,3 +20,10 @@
   with_items:
     - redis_uid
     - redis_gid
+
+- name: Fail if Redis architecture is not supported
+  ansible.builtin.fail:
+    msg: >-
+      Your configuration specifies a CPU architecture (`{{ redis_architecture }}`) which is not currently supported.
+      This Redis role also does not support self-building yet, so it's not possible to make use of it.
+  when: "redis_architecture not in ['amd64', 'arm32', 'arm64', 'i386', 'ppc64le', 'riscv64', 's390x']"
